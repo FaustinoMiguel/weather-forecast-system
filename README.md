@@ -38,6 +38,12 @@ npm start
 
 O Angular fica em `http://localhost:4200`.
 
+Depois de compilar, tambem pode servir a pasta `dist` com:
+
+```bash
+npm run serve:dist
+```
+
 ## Executar o backend
 
 Instale PHP e MySQL, crie a base de dados com:
@@ -63,4 +69,3 @@ DB_NAME=weather_forecast_system
 DB_USER=root
 DB_PASS=
 ```
-
