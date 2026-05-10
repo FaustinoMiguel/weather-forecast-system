@@ -1,0 +1,34 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f6f8f7;
+  --panel: rgba(255, 255, 255, 0.92);
+  --field: #ffffff;
+  --text: #16211f;
+  --muted: #64706d;
+  --border: #d9e1de;
+  --accent: #007f86;
+}
+
+:root[data-theme='dark'] {
+  --bg: #101514;
+  --panel: rgba(22, 30, 28, 0.94);
+  --field: #1d2926;
+  --text: #eef6f3;
+  --muted: #a8b5b1;
+  --border: #2f3e3a;
+  --accent: #2a9d8f;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+}

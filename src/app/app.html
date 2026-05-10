@@ -1,0 +1,184 @@
+<main class="shell">
+  <section class="topbar">
+    <div>
+      <h1>{{ t('title') }}</h1>
+      <p>{{ t('subtitle') }}</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="icon-button" (click)="setLang(lang() === 'pt' ? 'en' : 'pt')" title="Idioma">
+        {{ lang().toUpperCase() }}
+      </button>
+      <button type="button" class="icon-button" (click)="toggleTheme()" title="Tema">
+        {{ theme() === 'light' ? 'D' : 'L' }}
+      </button>
+      @if (user()) {
+        <button type="button" class="ghost" (click)="logout()">Logout</button>
+      }
+    </div>
+  </section>
+
+  @if (!user()) {
+    <section class="auth-layout">
+      <div class="weather-panel">
+        <span class="eyebrow">ISPTEC Lab #04</span>
+        <h2>{{ t('title') }}</h2>
+        <p>{{ t('subtitle') }}</p>
+        <div class="weather-symbol" aria-hidden="true">☀</div>
+      </div>
+
+      <form class="auth-card" (ngSubmit)="submitAuth()">
+        <div class="segmented">
+          <button type="button" [class.active]="authMode() === 'login'" (click)="authMode.set('login')">{{ t('login') }}</button>
+          <button type="button" [class.active]="authMode() === 'register'" (click)="authMode.set('register')">{{ t('register') }}</button>
+          <button type="button" [class.active]="authMode() === 'recover'" (click)="authMode.set('recover')">{{ t('recover') }}</button>
+        </div>
+
+        @if (authMode() === 'register') {
+          <label>
+            {{ t('name') }}
+            <input name="name" [(ngModel)]="authForm.name" required />
+          </label>
+          <label>
+            {{ t('role') }}
+            <select name="role" [(ngModel)]="authForm.role">
+              <option value="student">{{ t('student') }}</option>
+              <option value="admin">{{ t('admin') }}</option>
+            </select>
+          </label>
+        }
+
+        <label>
+          {{ t('email') }}
+          <input name="email" type="email" [(ngModel)]="authForm.email" required />
+        </label>
+
+        @if (authMode() !== 'recover') {
+          <label>
+            {{ t('password') }}
+            <input name="password" type="password" [(ngModel)]="authForm.password" required minlength="6" />
+          </label>
+        }
+
+        <button class="primary" type="submit" [disabled]="loading()">{{ t('submit') }}</button>
+        @if (message()) {
+          <p class="message">{{ message() }}</p>
+        }
+      </form>
+    </section>
+  } @else {
+    <section class="app-layout">
+      <nav class="sidebar" aria-label="Navegacao">
+        <button [class.active]="selectedTab() === 'dashboard'" (click)="selectedTab.set('dashboard')">{{ t('dashboard') }}</button>
+        <button [class.active]="selectedTab() === 'locations'" (click)="selectedTab.set('locations')">{{ t('locations') }}</button>
+        <button [class.active]="selectedTab() === 'alerts'" (click)="selectedTab.set('alerts')">{{ t('alerts') }}</button>
+        <button [class.active]="selectedTab() === 'account'" (click)="selectedTab.set('account')">{{ t('account') }}</button>
+      </nav>
+
+      <section class="workspace">
+        @if (message()) {
+          <p class="message">{{ message() }}</p>
+        }
+
+        @if (selectedTab() === 'dashboard') {
+          <div class="search-row">
+            <label>
+              {{ t('city') }}
+              <input name="city" [(ngModel)]="city" />
+            </label>
+            <button class="primary" type="button" (click)="searchWeather()" [disabled]="loading()">{{ t('search') }}</button>
+            <button class="ghost" type="button" (click)="saveLocation()">{{ t('saveCity') }}</button>
+          </div>
+
+          <div class="stats-grid">
+            <app-stat-card [label]="t('average')" [value]="averageTemp() + ' C'" />
+            <app-stat-card [label]="t('saved')" [value]="locations().length" />
+            <app-stat-card [label]="t('configuredAlerts')" [value]="alerts().length" />
+          </div>
+
+          <div class="section-head">
+            <h2>{{ t('forecast') }}</h2>
+            <div>
+              <button class="ghost" type="button" (click)="exportCsv()">{{ t('exportCsv') }}</button>
+              <button class="ghost" type="button" (click)="exportReport()">{{ t('exportReport') }}</button>
+            </div>
+          </div>
+
+          <div class="forecast-grid">
+            @for (day of forecast(); track day.date) {
+              <article class="forecast-card">
+                <strong>{{ day.date }}</strong>
+                <span>{{ t('max') }}: {{ day.maxTemp }} C</span>
+                <span>{{ t('min') }}: {{ day.minTemp }} C</span>
+                <span>{{ t('rain') }}: {{ day.precipitation }} mm</span>
+                <span>{{ t('wind') }}: {{ day.windSpeed }} km/h</span>
+              </article>
+            }
+          </div>
+        }
+
+        @if (selectedTab() === 'locations') {
+          <form class="data-form" (ngSubmit)="saveLocation()">
+            <label>{{ t('city') }}<input name="locationCity" [(ngModel)]="locationForm.city" required /></label>
+            <label>{{ t('country') }}<input name="country" [(ngModel)]="locationForm.country" required /></label>
+            <label>{{ t('note') }}<input name="note" [(ngModel)]="locationForm.note" /></label>
+            <button class="primary" type="submit">{{ t('add') }}</button>
+          </form>
+
+          @if (!locations().length) {
+            <app-empty-state [title]="t('noLocations')" description="CRUD de cidades favoritas" />
+          }
+
+          <div class="table-list">
+            @for (item of locations(); track item.id) {
+              <article>
+                <div>
+                  <strong>{{ item.city }}, {{ item.country }}</strong>
+                  <span>{{ item.note }}</span>
+                </div>
+                <button type="button" class="ghost" (click)="selectLocation(item)">{{ t('open') }}</button>
+                <button type="button" class="ghost" (click)="editLocation(item)">{{ t('edit') }}</button>
+                <button type="button" class="danger" (click)="removeLocation(item.id)">{{ t('remove') }}</button>
+              </article>
+            }
+          </div>
+        }
+
+        @if (selectedTab() === 'alerts') {
+          <form class="data-form" (ngSubmit)="saveAlert()">
+            <label>{{ t('metric') }}<select name="metric" [(ngModel)]="alertForm.metric"><option value="temperature">Temperatura</option><option value="rain">Chuva</option><option value="wind">Vento</option></select></label>
+            <label>{{ t('operator') }}<select name="operator" [(ngModel)]="alertForm.operator"><option>&gt;</option><option>&lt;</option><option>=</option></select></label>
+            <label>{{ t('threshold') }}<input name="threshold" type="number" [(ngModel)]="alertForm.threshold" /></label>
+            <label class="checkbox"><input name="active" type="checkbox" [(ngModel)]="alertForm.active" /> {{ t('active') }}</label>
+            <button class="primary" type="submit">{{ t('add') }}</button>
+          </form>
+
+          @if (!alerts().length) {
+            <app-empty-state [title]="t('noAlerts')" description="CRUD de regras meteorologicas" />
+          }
+
+          <div class="table-list">
+            @for (alert of alerts(); track alert.id) {
+              <article>
+                <div>
+                  <strong>{{ alert.metric }} {{ alert.operator }} {{ alert.threshold }}</strong>
+                  <span>{{ alert.active ? t('active') : 'Inativo' }}</span>
+                </div>
+                <button type="button" class="ghost" (click)="editAlert(alert)">{{ t('edit') }}</button>
+                <button type="button" class="danger" (click)="removeAlert(alert.id)">{{ t('remove') }}</button>
+              </article>
+            }
+          </div>
+        }
+
+        @if (selectedTab() === 'account') {
+          <div class="account-panel">
+            <h2>{{ user()?.name }}</h2>
+            <p>{{ user()?.email }}</p>
+            <h3>{{ t('permissions') }}</h3>
+            <p>{{ isAdmin() ? t('adminText') : t('userText') }}</p>
+          </div>
+        }
+      </section>
+    </section>
+  }
+</main>
