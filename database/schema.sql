@@ -4,7 +4,7 @@ CREATE DATABASE IF NOT EXISTS weather_forecast_system
 
 USE weather_forecast_system;
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL,
   email VARCHAR(160) NOT NULL UNIQUE,
@@ -13,7 +13,7 @@ CREATE TABLE users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE password_resets (
+CREATE TABLE IF NOT EXISTS password_resets (
   id INT AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(160) NOT NULL,
   token VARCHAR(120) NOT NULL,
@@ -22,7 +22,7 @@ CREATE TABLE password_resets (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE saved_locations (
+CREATE TABLE IF NOT EXISTS saved_locations (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   city VARCHAR(120) NOT NULL,
@@ -33,7 +33,7 @@ CREATE TABLE saved_locations (
   CONSTRAINT fk_locations_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE weather_alerts (
+CREATE TABLE IF NOT EXISTS weather_alerts (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   metric ENUM('temperature', 'rain', 'wind') NOT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE weather_alerts (
   CONSTRAINT fk_alerts_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE weather_reports (
+CREATE TABLE IF NOT EXISTS weather_reports (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   city VARCHAR(120) NOT NULL,
@@ -60,6 +60,8 @@ CREATE TABLE weather_reports (
 
 INSERT INTO users (name, email, password_hash, role)
 VALUES
-  ('Administrador Demo', 'admin@isptec.co.ao', '$2y$10$0tW1nzsBGfAK1DcGqN7QPe8G9hyxoHfAHK6kJ6pKg2G2jrYtjDqMG', 'admin'),
-  ('Estudante Demo', 'demo@isptec.co.ao', '$2y$10$0tW1nzsBGfAK1DcGqN7QPe8G9hyxoHfAHK6kJ6pKg2G2jrYtjDqMG', 'student');
-
+  ('Administrador Demo', 'admin@isptec.co.ao', '$2y$10$WphhfQ1Bvit5IIkK5DEqVO6O6FhTub6G7ppovQhfKTGAtTIGU.AQ6', 'admin'),
+  ('Estudante Demo', 'demo@isptec.co.ao', '$2y$10$WphhfQ1Bvit5IIkK5DEqVO6O6FhTub6G7ppovQhfKTGAtTIGU.AQ6', 'student')
+ON DUPLICATE KEY UPDATE
+  password_hash = VALUES(password_hash),
+  role = VALUES(role);

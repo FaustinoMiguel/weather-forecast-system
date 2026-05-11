@@ -25,5 +25,4 @@ A base relacional MySQL contem as tabelas `users`, `password_resets`, `saved_loc
 
 ## Dificuldades
 
-A execucao completa do backend depende da instalacao local de PHP e MySQL. O frontend inclui modo demo para permitir demonstracao mesmo quando o backend ainda nao esta configurado.
-
+A execucao completa depende das credenciais corretas do MySQL local. O servidor PHP e a consulta real da API externa Open-Meteo foram validados; login e CRUD reais exigem que `database/schema.sql` seja importado no MySQL usado pelo backend.

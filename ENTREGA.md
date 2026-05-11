@@ -77,5 +77,23 @@ weather_forecast_system
 
 ## Observacao final
 
-O frontend foi compilado com sucesso. O backend PHP e a base de dados estao implementados no codigo, mas a execucao real do backend depende da instalacao local de PHP e MySQL no computador onde o projeto sera testado.
+O frontend foi compilado com sucesso. O servidor PHP foi testado e a consulta real da API Open-Meteo respondeu corretamente. Para login e CRUD reais, importar `database/schema.sql` no MySQL local e configurar a senha em `DB_PASS` se o utilizador `root` tiver senha.
 
+Credenciais demo:
+
+```text
+Email: demo@isptec.co.ao
+Senha: 123456
+```
+
+Para executar o projeto completo no XAMPP/Windows:
+
+```powershell
+& "C:\xampp\php\php.exe" -S 127.0.0.1:8000 router.php
+```
+
+Abrir:
+
+```text
+http://127.0.0.1:8000
+```

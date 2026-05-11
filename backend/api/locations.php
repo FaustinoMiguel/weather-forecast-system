@@ -10,10 +10,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     Response::json(['ok' => true]);
 }
 
-$pdo = Database::connection();
-$userId = Auth::userId();
-
 try {
+    $pdo = Database::connection();
+    $userId = Auth::userId();
+
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $stmt = $pdo->prepare('SELECT id, city, country, note FROM saved_locations WHERE user_id = ? ORDER BY id DESC');
         $stmt->execute([$userId]);
@@ -40,4 +40,3 @@ try {
 } catch (Throwable $error) {
     Response::json(['error' => $error->getMessage()], 500);
 }
-

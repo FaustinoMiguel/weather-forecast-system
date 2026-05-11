@@ -6,6 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "serve:dist": "node tools/static-server.js",
+    "serve:full": "php -S 127.0.0.1:8000 router.php",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

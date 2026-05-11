@@ -10,11 +10,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     Response::json(['ok' => true]);
 }
 
-$pdo = Database::connection();
 $action = $_GET['action'] ?? 'login';
 $input = Response::input();
 
 try {
+    $pdo = Database::connection();
+
     if ($action === 'register') {
         $stmt = $pdo->prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)');
         $stmt->execute([
@@ -51,4 +52,3 @@ try {
 } catch (Throwable $error) {
     Response::json(['error' => $error->getMessage()], 500);
 }
-

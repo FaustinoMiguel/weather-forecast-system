@@ -44,6 +44,19 @@ Depois de compilar, tambem pode servir a pasta `dist` com:
 npm run serve:dist
 ```
 
+Para executar frontend compilado e backend PHP juntos no mesmo endereco:
+
+```bash
+npm run build
+php -S 127.0.0.1:8000 router.php
+```
+
+Com XAMPP no Windows, caso `php` nao esteja no PATH:
+
+```powershell
+& "C:\xampp\php\php.exe" -S 127.0.0.1:8000 router.php
+```
+
 ## Executar o backend
 
 Instale PHP e MySQL, crie a base de dados com:
@@ -59,6 +72,8 @@ php -S localhost:8000
 ```
 
 Em desenvolvimento, configure proxy ou coloque o projeto num servidor Apache/XAMPP para que `/backend/api` seja servido no mesmo dominio do Angular.
+
+Guia especifico para XAMPP: [docs/run-xampp.md](docs/run-xampp.md).
 
 ## Variaveis de ambiente
 
