@@ -69,6 +69,9 @@ export class App implements OnInit {
     this.auth.restore();
     this.themeService.apply();
     this.loadLocalCollections();
+    if (this.user()) {
+      this.loadServerCollections();
+    }
     this.searchWeather();
   }
 
@@ -88,10 +91,11 @@ export class App implements OnInit {
     this.loading.set(true);
     this.message.set('');
 
-    const finish = (user?: User, text?: string) => {
+    const finish = (user?: User, text?: string, token = '') => {
       if (user) {
-        this.auth.setUser(user);
+        this.auth.setUser(user, token);
         this.selectedTab.set('dashboard');
+        this.loadServerCollections();
       }
       this.message.set(text ?? this.t('authOk'));
       this.loading.set(false);
@@ -111,7 +115,7 @@ export class App implements OnInit {
         : this.api.login(this.authForm.email, this.authForm.password);
 
     request.subscribe({
-      next: (response) => finish(response.user),
+      next: (response) => finish(response.user, undefined, response.token),
       error: () =>
         finish({
           id: 1,
@@ -246,6 +250,24 @@ export class App implements OnInit {
   private loadLocalCollections(): void {
     this.locations.set(JSON.parse(localStorage.getItem('weather.locations') ?? '[]'));
     this.alerts.set(JSON.parse(localStorage.getItem('weather.alerts') ?? '[]'));
+  }
+
+  private loadServerCollections(): void {
+    this.api.getLocations().subscribe({
+      next: (response) => {
+        this.locations.set(response.items);
+        this.persistLocalCollections();
+      },
+      error: () => undefined,
+    });
+
+    this.api.getAlerts().subscribe({
+      next: (response) => {
+        this.alerts.set(response.items);
+        this.persistLocalCollections();
+      },
+      error: () => undefined,
+    });
   }
 
   private persistLocalCollections(): void {

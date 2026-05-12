@@ -77,7 +77,7 @@ weather_forecast_system
 
 ## Observacao final
 
-O frontend foi compilado com sucesso. O servidor PHP foi testado e a consulta real da API Open-Meteo respondeu corretamente. Para login e CRUD reais, importar `database/schema.sql` no MySQL local e configurar a senha em `DB_PASS` se o utilizador `root` tiver senha.
+O frontend foi compilado com sucesso. O servidor PHP foi testado e a consulta real da API Open-Meteo respondeu corretamente. Para login e CRUD reais, importar `database/schema.sql` no MySQL local e configurar a senha em `DB_PASS` se o utilizador `root` tiver senha. As credenciais demo no script SQL usam a senha `123456`.
 
 Credenciais demo:
 

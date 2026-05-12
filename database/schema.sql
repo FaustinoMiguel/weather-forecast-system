@@ -60,8 +60,8 @@ CREATE TABLE IF NOT EXISTS weather_reports (
 
 INSERT INTO users (name, email, password_hash, role)
 VALUES
-  ('Administrador Demo', 'admin@isptec.co.ao', '$2y$10$WphhfQ1Bvit5IIkK5DEqVO6O6FhTub6G7ppovQhfKTGAtTIGU.AQ6', 'admin'),
-  ('Estudante Demo', 'demo@isptec.co.ao', '$2y$10$WphhfQ1Bvit5IIkK5DEqVO6O6FhTub6G7ppovQhfKTGAtTIGU.AQ6', 'student')
+  ('Administrador Demo', 'admin@isptec.co.ao', '$2y$10$y6ffCqyLgXM0uUwcImjTru0LkKKyOYyQe7eo3TYyB0HmSfj05DbCy', 'admin'),
+  ('Estudante Demo', 'demo@isptec.co.ao', '$2y$10$y6ffCqyLgXM0uUwcImjTru0LkKKyOYyQe7eo3TYyB0HmSfj05DbCy', 'student')
 ON DUPLICATE KEY UPDATE
   password_hash = VALUES(password_hash),
   role = VALUES(role);

@@ -57,6 +57,8 @@ Com XAMPP no Windows, caso `php` nao esteja no PATH:
 & "C:\xampp\php\php.exe" -S 127.0.0.1:8000 router.php
 ```
 
+Esta e a forma recomendada para apresentar o projeto com XAMPP, porque serve o frontend compilado e os endpoints PHP no mesmo endereco.
+
 ## Executar o backend
 
 Instale PHP e MySQL, crie a base de dados com:
@@ -74,6 +76,8 @@ php -S localhost:8000
 Em desenvolvimento, configure proxy ou coloque o projeto num servidor Apache/XAMPP para que `/backend/api` seja servido no mesmo dominio do Angular.
 
 Guia especifico para XAMPP: [docs/run-xampp.md](docs/run-xampp.md).
+
+Nota: se existir um servico `MySQL80` ativo na porta 3306, o cliente MySQL do XAMPP pode mostrar erro `caching_sha2_password`. Nesse caso, pare o `MySQL80` e use o MySQL do XAMPP, ou importe o script com o cliente do MySQL 8 e configure `DB_PASS`.
 
 ## Variaveis de ambiente
 

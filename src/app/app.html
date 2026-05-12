@@ -83,7 +83,7 @@
           <div class="search-row">
             <label>
               {{ t('city') }}
-              <input name="city" [(ngModel)]="city" />
+              <input name="city" [ngModel]="city()" (ngModelChange)="city.set($event)" />
             </label>
             <button class="primary" type="button" (click)="searchWeather()" [disabled]="loading()">{{ t('search') }}</button>
             <button class="ghost" type="button" (click)="saveLocation()">{{ t('saveCity') }}</button>
